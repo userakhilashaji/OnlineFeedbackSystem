@@ -1,0 +1,217 @@
+{% extends 'base.html' %} {% block content %}
+
+<style>
+  body {
+    background-color: #f4f6f9;
+  }
+
+  .feedback-card {
+    max-width: 700px;
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-header {
+    background:rgb(71, 175, 210);
+    color: white;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .form-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .star-rating {
+    direction: rtl;
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+    font-size: 35px;
+  }
+
+  .star-rating input {
+    display: none;
+  }
+
+  .star-rating label {
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .star-rating label:hover,
+  .star-rating label:hover ~ label,
+  .star-rating input:checked ~ label {
+    color: #ffc107;
+    transform: scale(1.2);
+  }
+
+  textarea {
+    border-radius: 12px !important;
+  }
+
+  select {
+    border-radius: 12px !important;
+    height: 50px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .rating-box {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #e3e6f0;
+  }
+</style>
+
+  <div class="card feedback-card">
+    <div class="card-header">
+      <h2>Student Feedback Form</h2>
+
+      <p class="mb-0">Share your feedback about teachers</p>
+    </div>
+
+    <div class="card-body p-4">
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-4">
+          <label class="form-label"> Select Teacher </label>
+
+          <select name="teacher" class="form-control">
+            {% for profile in teacher_profiles %}
+
+            <option value="{{ profile.user.id }}">
+              {{ profile.user.username }}
+            </option>
+
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Teaching -->
+
+        <div class="rating-box">
+          <label class="form-label"> Teaching Quality </label>
+
+          <div class="star-rating">
+            <input type="radio" name="teaching" value="5" id="teach5" />
+            <label for="teach5">★</label>
+
+            <input type="radio" name="teaching" value="4" id="teach4" />
+            <label for="teach4">★</label>
+
+            <input type="radio" name="teaching" value="3" id="teach3" />
+            <label for="teach3">★</label>
+
+            <input type="radio" name="teaching" value="2" id="teach2" />
+            <label for="teach2">★</label>
+
+            <input type="radio" name="teaching" value="1" id="teach1" />
+            <label for="teach1">★</label>
+          </div>
+        </div>
+
+        <!-- Communication -->
+
+        <div class="rating-box">
+          <label class="form-label"> Communication Skills </label>
+
+          <div class="star-rating">
+            <input type="radio" name="communication" value="5" id="comm5" />
+            <label for="comm5">★</label>
+
+            <input type="radio" name="communication" value="4" id="comm4" />
+            <label for="comm4">★</label>
+
+            <input type="radio" name="communication" value="3" id="comm3" />
+            <label for="comm3">★</label>
+
+            <input type="radio" name="communication" value="2" id="comm2" />
+            <label for="comm2">★</label>
+
+            <input type="radio" name="communication" value="1" id="comm1" />
+            <label for="comm1">★</label>
+          </div>
+        </div>
+
+        <!-- Punctuality -->
+
+        <div class="rating-box">
+          <label class="form-label"> Punctuality </label>
+
+          <div class="star-rating">
+            <input type="radio" name="punctuality" value="5" id="pun5" />
+            <label for="pun5">★</label>
+
+            <input type="radio" name="punctuality" value="4" id="pun4" />
+            <label for="pun4">★</label>
+
+            <input type="radio" name="punctuality" value="3" id="pun3" />
+            <label for="pun3">★</label>
+
+            <input type="radio" name="punctuality" value="2" id="pun2" />
+            <label for="pun2">★</label>
+
+            <input type="radio" name="punctuality" value="1" id="pun1" />
+            <label for="pun1">★</label>
+          </div>
+        </div>
+
+        <!-- Comment -->
+
+        <div class="mb-4">
+          <label class="form-label"> Additional Comments </label>
+
+          <textarea
+            name="comment"
+            class="form-control"
+            rows="4"
+            placeholder="Write your feedback here..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success submit-btn">
+          Submit Feedback
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    let teacher = document.querySelector("[name='teacher']").value;
+
+    let teaching = document.querySelector("input[name='teaching']:checked");
+
+    let communication = document.querySelector(
+      "input[name='communication']:checked",
+    );
+
+    let punctuality = document.querySelector(
+      "input[name='punctuality']:checked",
+    );
+
+    if (!teacher || !teaching || !communication || !punctuality) {
+      e.preventDefault();
+
+      alert("Please fill all rating fields before submitting!");
+    }
+  });
+</script>
+{% endblock %}

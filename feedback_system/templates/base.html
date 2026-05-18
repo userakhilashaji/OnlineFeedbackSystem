@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Online Feedback System</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <!-- Show navbar only if user logged in -->
+
+    {% if user.is_authenticated %} {% include 'navbar.html' %} {% endif %}
+
+    <div class="container mt-4">
+      {% if messages %} {% for message in messages %}
+
+      <div class="alert alert-success alert-dismissible fade show">
+        {{ message }}
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+        ></button>
+      </div>
+
+      {% endfor %} 
+      {% endif %} {% block content %} 
+      {% endblock %}
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

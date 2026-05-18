@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Teachers</h2>
+
+<div class="card p-4 mb-4">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Teacher Username"
+            class="form-control mb-3"
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            class="form-control mb-3"
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Add Teacher
+        </button>
+
+    </form>
+
+</div>
+
+<h3>Teacher List</h3>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>Teacher Name</th>
+    </tr>
+
+    {% for profile in teacher_profiles %}
+
+    <tr>
+
+        <td>{{ profile.user.id }}</td>
+
+        <td>{{ profile.user.username }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

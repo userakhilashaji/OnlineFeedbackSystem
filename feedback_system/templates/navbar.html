@@ -1,0 +1,49 @@
+<nav class="navbar navbar-dark bg-primary navbar-expand-lg">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">
+            Online Feedback System
+        </a>
+
+        <div>
+
+            {% if user.username == 'admin' %}
+
+                <a href="/dashboard/" class="btn btn-light">
+                    Dashboard
+                </a>
+
+                <a href="/teachers/" class="btn btn-warning">
+                    Teachers
+                </a>
+
+                <a href="/feedback-report/" class="btn btn-info">
+                    Reports
+                </a>
+
+                <a href="/logout/" class="btn btn-danger">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="/dashboard/" class="btn btn-light">
+                    Dashboard
+                </a>
+
+                <a href="/give-feedback/" class="btn btn-warning">
+                    Feedback
+                </a>
+
+                <a href="/logout/" class="btn btn-danger">
+                    Logout
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>

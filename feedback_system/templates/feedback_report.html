@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Feedback Reports</h2>
+
+<div class="card p-3 mb-4">
+
+    <form method="GET">
+
+        <label>Select Teacher</label>
+
+        <select name="teacher" class="form-control mb-3">
+
+            <option value="">All Teachers</option>
+
+            {% for profile in teacher_profiles %}
+
+                <option value="{{ profile.user.id }}">
+
+                    {{ profile.user.username }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+            Filter
+        </button>
+
+    </form>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Student Name</th>
+
+        <th>Teacher Name</th>
+
+        <th>Teaching</th>
+
+        <th>Communication</th>
+
+        <th>Punctuality</th>
+
+        <th>Comment</th>
+
+        <th>Date</th>
+
+    </tr>
+
+    {% for feedback in feedbacks %}
+
+    <tr>
+
+        <td>{{ feedback.id }}</td>
+
+        <td>{{ feedback.student.username }}</td>
+
+        <td>{{ feedback.teacher.username }}</td>
+
+        <td>{{ feedback.teaching }}</td>
+
+        <td>{{ feedback.communication }}</td>
+
+        <td>{{ feedback.punctuality }}</td>
+
+        <td>{{ feedback.comment }}</td>
+
+        <td>{{ feedback.created_at }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
